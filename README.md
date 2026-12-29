@@ -1,5 +1,9 @@
 # orca-factory
 
+[![CI](https://github.com/jaxver/orca-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/jaxver/orca-factory/actions/workflows/ci.yml)
+
+Part of [agentic-dev-stack](https://github.com/jaxver/agentic-dev-stack).
+
 Label-driven software factory orchestrator for GitHub Issues and Orca agent lanes — pure Python 3.11+ standard library, with a **TLA+ formally verified issue lifecycle**.
 
 Automates backlog triage (`classify`), bounded spec drafting (`spec`), isolated agent builds (`implement`), overlap-aware scheduling, plan-convergence checks, PR body/verification-record composition, and daily digests — keeping humans strictly in charge of architecture, approvals, and merges.
@@ -151,7 +155,15 @@ python3 formal/check.py --check-layout
 
 ## Credits
 
-Design vocabulary and method (`tasks`, `triggers`, `runs`, `runners`, `services`) adapted from [**Matt Pocock**](https://github.com/mattpocock)'s `software-factory` skill.
+Design vocabulary and method (`tasks`, `triggers`, `runs`, `runners`, `services`) adapted from [**Matt Pocock**](https://github.com/mattpocock/skills)'s `software-factory` skill.
+
+## Related
+
+- [agentic-dev-stack](https://github.com/jaxver/agentic-dev-stack)
+- [orca-chief-of-staff](https://github.com/jaxver/orca-chief-of-staff)
+- [gh-batch-merge](https://github.com/jaxver/gh-batch-merge)
+- [agent-guardrails](https://github.com/jaxver/agent-guardrails)
+- [pi-agent-ops](https://github.com/jaxver/pi-agent-ops)
 
 ## License
 

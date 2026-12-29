@@ -20,6 +20,11 @@ classifiers = [
     "Topic :: Software Development :: Quality Assurance",
 ]
 
+[project.urls]
+Homepage = "https://github.com/jaxver/agentic-dev-stack"
+Repository = "https://github.com/jaxver/orca-factory"
+Issues = "https://github.com/jaxver/orca-factory/issues"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
