@@ -1,0 +1,13 @@
+[Unit]
+Description=Software factory daily cycle (classify -> implement -> digest)
+
+[Service]
+Type=oneshot
+# Adjust WorkingDirectory and ExecStart to your repository checkout.
+WorkingDirectory=%h/orca/workspaces/my-repo/factory
+EnvironmentFile=-%h/.config/factory/env
+Environment=PATH=%h/.local/bin:%h/.local/node/bin:/usr/local/bin:/usr/bin:/bin
+ExecStartPre=-/usr/bin/git fetch --quiet origin
+ExecStart=%h/orca/workspaces/my-repo/factory/.venv/bin/python -m orca_factory.tick
+# Leave ample room for multi-stage cycles; the tick lock prevents overlapping runs.
+TimeoutStartSec=180000

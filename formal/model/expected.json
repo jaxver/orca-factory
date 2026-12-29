@@ -1,0 +1,60 @@
+{
+  "Fixed": {
+    "expect": "pass",
+    "role": "base",
+    "cross_check": true,
+    "note": "Re-check after the claim, _park clears REVISE, the success write clears REVISE, _recover clears WIP at the next cycle; a maintainer edit may land during the build. Labels valid, no build under a revision, WIP never stranded."
+  },
+  "ParkKeepsRevise": {
+    "expect": "fail",
+    "violates": "ValidLabels",
+    "role": "mutation of Fixed (the _park defect before the fix)",
+    "cross_check": true,
+    "note": "_park leaves REVISE beside a removed PROPOSED: {REVISE, HUMAN} is an invalid set."
+  },
+  "NoRecheck": {
+    "expect": "fail",
+    "violates": "NoBuildUnderRevise",
+    "role": "mutation of Fixed (the implement TOCTOU before the fix)",
+    "cross_check": true,
+    "note": "A revision that lands in the claim window is built anyway."
+  },
+  "NoRecover": {
+    "expect": "fail",
+    "violates": "StrandedBounded",
+    "role": "mutation of Fixed (no cycle recovery)",
+    "note": "A crash after the claim strands WIP across two cycles."
+  },
+  "HumanDuringBuild": {
+    "expect": "fail",
+    "violates": "ValidLabels",
+    "role": "mutation of Fixed (the success-write defect before the fix)",
+    "cross_check": true,
+    "note": "Before the fix the success write removed WIP, APPROVED and PROPOSED but kept REVISE: a revision that landed during the build left REVISE without its PROPOSED base, an invalid set."
+  },
+  "ReachRevisedClaim": {
+    "expect": "fail",
+    "violates": "ProbeRevisedAfterClaim", "witness": true,
+    "role": "reachability: a revision during the claim is possible",
+    "note": "Violation proves the state is reachable; it is the TOCTOU window that the re-check closes."
+  },
+  "ReachAborted": {
+    "expect": "fail",
+    "violates": "ProbeAborted", "witness": true,
+    "role": "reachability: the re-check abort is taken",
+    "note": "Violation proves an aborted claim is reachable."
+  },
+  "ReachStrandedWip": {
+    "expect": "fail",
+    "violates": "ProbeStrandedWip", "witness": true,
+    "role": "reachability: a crash leaves WIP with no recovery",
+    "note": "Violation proves stranded WIP is reachable without _recover."
+  },
+  "FixedNoFair": {
+    "expect": "fail",
+    "violates": "temporal",
+    "role": "liveness negative control: Fixed without weak fairness and without the environment stopping; a stall never reaches the terminal state",
+    "cross_check": false,
+    "note": "Spec without WF_vars(Next) and without EnvStops: stalling at Init (or toggling the maintainer labels forever) is a behaviour that never reaches Done (~proposed)."
+  }
+}

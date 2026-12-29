@@ -1,0 +1,49 @@
+{
+  "sync_commit": "bd16d3ecf48417ad1f8fd68545234f56f4c0952b",
+  "covered": [
+    {
+      "file": "src/orca_factory/tick.py",
+      "symbol": "_build_one",
+      "models": "Pick, Claim, StartBuild, AbortBuild, Finish (the post-claim re-check and REVISE cleanup)",
+      "sha256": "ce680826c9ba465f41a34e23be59391708e160e191e68e3b6c34e7e418722970"
+    },
+    {
+      "file": "src/orca_factory/tick.py",
+      "symbol": "_park",
+      "models": "Park (REVISE removed with PROPOSED)",
+      "sha256": "c6264c45d5e28dfa4c4e8be4a3f7f6f2917884d16386d7820f4fc03bdbd20bb1"
+    },
+    {
+      "file": "src/orca_factory/tick.py",
+      "symbol": "_recover",
+      "models": "Cycle (WIP cleared at the next cycle when Recover)",
+      "sha256": "cb651885551837362849bde79acf06d1136c30e8321a181ec1090d69f5728c16"
+    },
+    {
+      "file": "src/orca_factory/labels.py",
+      "symbol": "validate_labels",
+      "models": "ValidLabels",
+      "sha256": "e0b3a46bd6d4b0cb937c8867e78e8ded47bd4d02e4d0e1c2a077a1fcda854933"
+    },
+    {
+      "file": "src/orca_factory/labels.py",
+      "symbol": "check_edge",
+      "models": "ISSUE_STATE_TRANSITIONS edge enforcement before any API write",
+      "sha256": "9ece0e1a962be23a2d7349c7574002807e992e5a36ab946a20d8a11611fc9c7c"
+    },
+    {
+      "file": "src/orca_factory/labels.py",
+      "symbol": "transition",
+      "models": "the single writer; every issue state/WIP add or remove goes through it",
+      "sha256": "94cfd84c1ebb4c92b3720ba2327e242a18e208502074018af38c638fea55ff03"
+    },
+    {
+      "file": "src/orca_factory/labels.py",
+      "symbol": "ISSUE_STATE_TRANSITIONS",
+      "models": "actor -> effective state -> allowed target states",
+      "sha256": "2bb41dd7b38a3d2f4e4ea7ac50d509463a1b099aa67c3fedc161531aab6bff99"
+    }
+  ],
+  "checked_at": "2026-12-22T22:28:03+00:00",
+  "checked_with": "everystate@0.3.1"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "drop-issue-state-edge-guard",
+    "cwd": ".",
+    "file": "src/orca_factory/labels.py",
+    "find": "    if src != dst and dst not in ISSUE_STATE_TRANSITIONS[actor].get(src, frozenset()):",
+    "replace": "    if False:",
+    "tests": [
+      "tests/test_state_machine_factory_lifecycle.py"
+    ],
+    "killed_by": "test_illegal_transition_raises_before_any_github_write",
+    "why": "Without check_edge enforcing ISSUE_STATE_TRANSITIONS, illegal label transitions are written to GitHub."
+  }
+]
