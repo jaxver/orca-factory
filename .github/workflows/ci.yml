@@ -32,7 +32,7 @@ jobs:
         run: pytest -q
 
       - name: Lint
-        run: pipx run ruff@0.17.8 check src tests
+        run: pipx run ruff==0.17.8 check src tests
 
       - name: Formal model layout check
         run: python3 formal/check.py --check-layout
